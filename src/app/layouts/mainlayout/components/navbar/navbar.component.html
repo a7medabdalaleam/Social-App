@@ -1,0 +1,197 @@
+<nav
+  class="sticky top-0 start-0 z-40 w-full border-b border-slate-200/80 bg-white/85 shadow-sm shadow-slate-900/5 backdrop-blur-md dark:border-white/10 dark:bg-slate-950/85 dark:shadow-black/30"
+>
+  <div
+    class="mx-auto flex max-w-screen-xl flex-wrap items-center justify-between gap-3 px-3 py-2.5 sm:px-4"
+  >
+    <a
+      routerLink="/timeline-Feed"
+      class="flex min-w-0 items-center gap-2.5 rounded-xl focus:outline-none"
+    >
+      <img
+        src="/assets/images/SocialApp Community Logo.png"
+        class="size-9 shrink-0 rounded-xl object-cover shadow-sm ring-1 ring-slate-200 dark:ring-white/10"
+        alt="Social App"
+      />
+      <span
+        class="truncate text-lg font-extrabold tracking-tight text-[#00298a] sm:text-xl dark:text-blue-300"
+      >
+        Social App
+      </span>
+    </a>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 md:order-2">
+      <app-btn-lang />
+      <button
+        type="button"
+        (click)="toggleTheme()"
+        class="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 text-slate-600 transition hover:border-[#00298a]/30 hover:text-[#00298a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00298a]/30 sm:px-3 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-blue-400/40 dark:hover:text-blue-300"
+        [attr.aria-pressed]="theme.isDark()"
+        [attr.aria-label]="
+          theme.isDark() ? ('theme.switchLight' | translate) : ('theme.switchDark' | translate)
+        "
+      >
+        @if (theme.isDark()) {
+          <svg
+            class="size-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+            />
+          </svg>
+          <span class="hidden text-xs font-bold sm:inline">{{ 'theme.light' | translate }}</span>
+        } @else {
+          <svg
+            class="size-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+            />
+          </svg>
+          <span class="hidden text-xs font-bold sm:inline">{{ 'theme.dark' | translate }}</span>
+        }
+      </button>
+
+      <div class="relative">
+        <button
+          type="button"
+          (click)="toggleUser()"
+          class="flex cursor-pointer rounded-full p-0.5 ring-2 ring-transparent transition hover:ring-[#00298a]/30 focus:outline-none focus:ring-[#00298a]/40"
+          id="user-menu-button"
+          [attr.aria-expanded]="userOpen()"
+        >
+          <span class="sr-only">{{ 'navbar.openUserMenu' | translate }}</span>
+          <span
+            class="size-9 flex justify-center items-center rounded-full border-2 border-white bg-slate-100 object-cover dark:border-slate-800 dark:bg-slate-700"
+          >
+            <i class="fa-solid fa-list-ul text-black dark:text-white"></i>
+          </span>
+        </button>
+
+        <div
+          class="absolute end-0 top-12 z-50 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_40px_rgba(15,23,42,0.16)] dark:border-white/10 dark:bg-slate-900 dark:shadow-black/40"
+          id="user-dropdown"
+          [class.hidden]="!userOpen()"
+        >
+          <div
+            class="border-b border-slate-100 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-slate-800/80"
+          >
+            <span class="block truncate text-sm font-bold text-slate-900 dark:text-white"
+              >{{ 'navbar.name' | translate }}: {{ userInfo().name }}
+            </span>
+          </div>
+          <ul
+            class="p-1.5 text-sm font-medium text-slate-700 dark:text-slate-200"
+            aria-labelledby="user-menu-button"
+          >
+            <li>
+              <a
+                routerLink="/changepassword"
+                (click)="closeMenus()"
+                routerLinkActive="bg-[#00298a]/10 text-[#00298a] dark:text-blue-300"
+                class="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#00298a]/5 hover:text-[#00298a] dark:hover:bg-white/5 dark:hover:text-blue-300"
+              >
+                <i
+                  class="fa-solid fa-gear w-4 text-center text-slate-400 transition-colors group-hover:text-[#00298a] dark:group-hover:text-blue-300"
+                ></i>
+                {{ 'navbar.settings' | translate }}
+              </a>
+            </li>
+            <li class="my-1 border-t border-slate-100 dark:border-white/10"></li>
+            <li (click)="logOUt()">
+              <a
+                class="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
+              >
+                <i class="fa-solid fa-right-from-bracket w-4 text-center"></i>
+                {{ 'navbar.logout' | translate }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        (click)="toggleMenu()"
+        class="inline-flex size-10 cursor-pointer items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#00298a] focus:outline-none focus:ring-2 focus:ring-[#00298a]/20 md:hidden dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-blue-300"
+        aria-controls="navbar-user"
+        [attr.aria-expanded]="menuOpen()"
+      >
+        <span class="sr-only">{{ 'navbar.openMenu' | translate }}</span>
+        <svg
+          class="size-6"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="2"
+            d="M5 7h14M5 12h14M5 17h14"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div
+      id="navbar-user"
+      class="w-full items-center justify-between md:order-1 md:flex md:w-auto"
+      [class.hidden]="!menuOpen()"
+      [class.flex]="menuOpen()"
+    >
+      <ul
+        class="mt-2 flex flex-col gap-1 rounded-2xl border border-slate-200 bg-slate-50 p-1.5 font-medium md:mt-0 md:flex-row md:items-center md:border-slate-200/70 md:bg-slate-100/70 dark:border-white/10 dark:bg-slate-900 md:dark:bg-slate-800/80"
+      >
+        <li>
+          <a
+            routerLink="/timeline-Feed"
+            (click)="closeMenus()"
+            routerLinkActive="!bg-[#00298a] !text-white shadow-sm"
+            ariaCurrentWhenActive="page"
+            class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#00298a] dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-blue-200"
+          >
+            <i class="fa-regular fa-house"></i> {{ 'navbar.feed' | translate }}
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/profile"
+            (click)="closeMenus()"
+            routerLinkActive="!bg-[#00298a] !text-white shadow-sm"
+            ariaCurrentWhenActive="page"
+            class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#00298a] dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-blue-200"
+          >
+            <i class="fa-regular fa-user"></i> {{ 'navbar.profile' | translate }}
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/notifiaction"
+            (click)="closeMenus()"
+            routerLinkActive="!bg-[#00298a] !text-white shadow-sm"
+            ariaCurrentWhenActive="page"
+            class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-[#00298a] dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-blue-200"
+          >
+            <i class="fa-regular fa-bell"></i> {{ 'navbar.notifications' | translate }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

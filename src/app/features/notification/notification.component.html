@@ -1,0 +1,263 @@
+<div class="min-h-screen bg-slate-100 text-slate-900 antialiased dark:bg-[#0a1120] dark:text-white">
+  <!-- ===== Notifications section (copy from here) ===== -->
+  <section class="mx-auto max-w-5xl p-4 sm:p-8">
+    <div
+      class="rounded-[28px] border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+    >
+      <!-- Header -->
+      <header
+        class="flex flex-col gap-4 border-b border-slate-200 p-6 dark:border-slate-800 sm:flex-row sm:items-start sm:justify-between"
+      >
+        <div>
+          <h1 class="text-3xl font-semibold text-slate-900 dark:text-white">
+            {{ 'notifications.title' | translate }}
+          </h1>
+          <p class="mb-5 mt-1 text-slate-500 dark:text-slate-400">
+            {{ 'notifications.subtitle' | translate }}
+          </p>
+
+          <!-- Filter tabs -->
+          <div
+            class="flex gap-2.5"
+            role="group"
+            [attr.aria-label]="'notifications.filterLabel' | translate"
+          >
+            <button
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-200 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:focus:ring-blue-800"
+            >
+              {{ 'notifications.unread' | translate }}
+              <span
+                class="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900 dark:text-blue-300"
+              >
+                {{ readCount() }}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Light / dark toggle (remove it if your project already has one) -->
+
+          <button
+            (click)="ReadAll()"
+            type="button"
+            class="cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700 dark:focus:ring-slate-700"
+          >
+            <svg
+              class="h-[18px] w-[18px]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 12l5 5L18 6" />
+              <path d="M12 16l1 1L22 7" />
+            </svg>
+            {{ 'notifications.markAllRead' | translate }}
+          </button>
+        </div>
+      </header>
+
+      <!-- List -->
+      @if (readCount()) {
+        @for (notification of showNotications(); track $index) {
+          <div class="p-6">
+            <div
+              class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950/60"
+            >
+              <!-- ===== One notification (repeat this block for each item) ===== -->
+              <article
+                tabindex="0"
+                role="button"
+                class="relative grid cursor-pointer grid-cols-[auto_1fr] gap-4 border-b border-slate-200 bg-blue-50 px-5 py-5 last:border-b-0 hover:bg-blue-100/60 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 dark:border-slate-800 dark:bg-blue-500/10 dark:hover:bg-slate-800/40 sm:grid-cols-[auto_1fr_auto]"
+              >
+                <!-- Unread accent bar (for a read notification, remove it, and replace the blue background classes with "bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/40") -->
+                <span class="absolute inset-y-0 left-0 w-1 bg-blue-500"></span>
+
+                <!-- Avatar + type indicator -->
+                <div class="relative h-12 w-12 shrink-0">
+                  <div
+                    class="relative grid h-12 w-12 place-items-center overflow-hidden rounded-full bg-blue-600 text-lg font-semibold text-white"
+                  >
+                    <span> {{ notification.actor.name.split('', 1).join('') }} </span>
+                    <img
+                      class="absolute inset-0 h-full w-full object-cover"
+                      [src]="notification.actor.photo"
+                      [alt]="notification.actor.name"
+                      onerror="this.style.display = 'none'"
+                    />
+                  </div>
+                  <!-- Badge color per type: comment = bg-blue-600, like = bg-rose-500, share = bg-green-600, follow = bg-purple-600 -->
+                  <span
+                    class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-blue-50 bg-blue-600 text-white dark:border-slate-900"
+                  >
+                    <svg
+                      class="h-3 w-3"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z" />
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Content -->
+                <div class="min-w-0">
+                  <p class="mb-2 text-base text-slate-900 dark:text-white">
+                    <span class="font-semibold">{{ notification.actor.name }}</span>
+                    {{ 'notifications.commentedOnPost' | translate }}
+                  </p>
+
+                  <!-- Comment -->
+                  <blockquote
+                    class="mb-3 rounded-l rounded-r-xl border-l-4 border-blue-500 bg-white px-4 py-2.5 text-sm text-slate-800 dark:bg-slate-800/70 dark:text-slate-100"
+                  >
+                    <span class="block text-xs text-slate-500 dark:text-slate-400"
+                      >@{{ notification.actor.name }}</span
+                    >
+                    {{ notification.entity.body }}
+                  </blockquote>
+
+                  <!-- Post preview -->
+                  <div
+                    class="flex max-w-lg items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    <div
+                      class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-slate-200 font-semibold text-slate-600 dark:bg-slate-700 dark:text-white"
+                    >
+                      <span>U</span>
+                      <img
+                        class="absolute inset-0 h-full w-full object-cover"
+                        [src]="notification.entity.image"
+                        alt=""
+                        onerror="this.style.display = 'none'"
+                      />
+                    </div>
+                    <div class="min-w-0">
+                      <p class="truncate text-sm text-slate-800 dark:text-slate-100">
+                        {{ notification.entity.body }}
+                      </p>
+                      <p class="text-xs text-slate-500 dark:text-slate-400">
+                        {{ notification.entity.commentsCount }} comment,
+                        {{ notification.entity.likesCount }} likes,{{
+                          notification.entity.sharesCount
+                        }}
+                        shares
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Time + unread dot -->
+                <div
+                  class="col-start-2 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 sm:col-start-auto sm:flex-col sm:items-end"
+                >
+                  <time
+                    datetime="2026-12-02T14:49:31.653Z"
+                    title="Dec 2, 2026"
+                    class="whitespace-nowrap"
+                  >
+                    {{ notification.createdAt | date }}
+                  </time>
+                  <span
+                    class="h-2.5 w-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/20"
+                    [attr.aria-label]="'notifications.unread' | translate"
+                  ></span>
+                  <button
+                    (click)="readnofi(notification._id)"
+                    type="button"
+                    aria-pressed="true"
+                    class="cursor-pointer rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800"
+                  >
+                    {{ 'notifications.read' | translate }}
+                  </button>
+                </div>
+              </article>
+              <!-- ===== end of one notification ===== -->
+
+              <!-- Empty state (show this instead of the list when there are no notifications)
+          <p class="px-5 py-14 text-center text-sm text-slate-500 dark:text-slate-400">{{ 'notifications.noNotifications' | translate }}</p>
+          -->
+            </div>
+          </div>
+        }
+      } @else {
+        <div class="p-6">
+          <div
+            class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950/60"
+          >
+            <div class="flex flex-col items-center px-6 py-16 text-center sm:py-20">
+              <!-- Bell with soft rings (the outer ring pulses slowly, and stops for people who prefer reduced motion) -->
+              <div class="relative mb-7 grid h-28 w-28 place-items-center">
+                <span
+                  class="absolute inset-0 rounded-full bg-blue-500/10 [animation-duration:3s] motion-safe:animate-ping"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="absolute inset-0 rounded-full bg-blue-50 dark:bg-blue-500/5"
+                  aria-hidden="true"
+                ></span>
+                <div
+                  class="relative grid h-20 w-20 place-items-center rounded-full bg-blue-100 text-blue-600 shadow-sm ring-1 ring-blue-200/70 dark:bg-blue-500/15 dark:text-blue-400 dark:ring-blue-400/20"
+                >
+                  <svg
+                    class="h-9 w-9"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                  </svg>
+                </div>
+              </div>
+
+              <h2 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                {{ 'notifications.noNotifications' | translate }}
+              </h2>
+              <p class="mt-2 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                {{ 'notifications.emptyDescription' | translate }}
+              </p>
+
+              <!-- What you’ll see here (same colors as the notification type badges) -->
+
+              <a
+                routerLink="/timeline-Feed"
+                class="mt-8 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800"
+              >
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 11l9-8 9 8" />
+                  <path d="M5 10v10h14V10" />
+                </svg>
+                Go to feed
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

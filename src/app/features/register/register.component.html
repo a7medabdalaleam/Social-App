@@ -1,0 +1,339 @@
+<div class="mb-5">
+  <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#00298a] dark:text-blue-300">
+    {{ 'register.badge' | translate }}
+  </p>
+  <h2
+    class="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl dark:text-white"
+  >
+    {{ 'register.title' | translate }}
+  </h2>
+  <p class="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+    {{ 'register.subtitle' | translate }}
+  </p>
+</div>
+
+<form [formGroup]="registerForm" (ngSubmit)="sendRegister()" class="space-y-3.5 sm:space-y-4">
+  <div>
+    <label
+      for="full-name"
+      class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200"
+    >
+      {{ 'register.name.label' | translate }}
+    </label>
+    <div class="relative">
+      <span
+        class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-slate-400 dark:text-slate-500"
+      >
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 19a6 6 0 0 0-12 0m12 0h6v-1a5 5 0 0 0-8.66-3.41M15 19H3m9-11a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm6 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+          />
+        </svg>
+      </span>
+      <input
+        [class]="{
+          'border-red-600!': registerForm.get('name')?.invalid && registerForm.get('name')?.touched,
+          'border-green-600!': registerForm.get('name')?.valid,
+        }"
+        formControlName="name"
+        type="text"
+        id="full-name"
+        autocomplete="name"
+        [placeholder]="'register.name.placeholder' | translate"
+        class="auth-input ps-12"
+      />
+    </div>
+    @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+      <div
+        class="my-3 flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+            @if (registerForm.get('name')?.hasError('required')) {
+              <li>{{ 'register.name.required' | translate }}</li>
+            } @else if (registerForm.get('name')?.hasError('minlength')) {
+              <li>{{ 'register.name.minlength' | translate }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div>
+    <label
+      for="username"
+      class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200"
+    >
+      {{ 'register.username.label' | translate }}
+      <span class="font-normal text-slate-400 dark:text-slate-500">{{
+        'register.username.optional' | translate
+      }}</span>
+    </label>
+    <div class="relative">
+      <span
+        class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-slate-400 dark:text-slate-500"
+      >
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16 8a6 6 0 1 0 5.2 9M16 8v8a2 2 0 0 0 4 0v-4a8 8 0 1 0-2.4 6"
+          />
+        </svg>
+      </span>
+      <input
+        formControlName="username"
+        type="text"
+        id="username"
+        autocomplete="username"
+        [placeholder]="'register.username.placeholder' | translate"
+        class="auth-input ps-12"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label
+      for="email"
+      class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200"
+    >
+      {{ 'register.email.label' | translate }}
+    </label>
+    <div class="relative">
+      <span
+        class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4 text-slate-400 dark:text-slate-500"
+      >
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m3 7 8.1 5.4a1.6 1.6 0 0 0 1.8 0L21 7M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z"
+          />
+        </svg>
+      </span>
+      <input
+        [class]="{
+          'border-red-600!':
+            registerForm.get('email')?.invalid && registerForm.get('email')?.touched,
+          'border-green-600!': registerForm.get('email')?.valid,
+        }"
+        formControlName="email"
+        type="email"
+        id="email"
+        autocomplete="email"
+        [placeholder]="'register.email.placeholder' | translate"
+        class="auth-input ps-12"
+      />
+    </div>
+    @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+      <div
+        class="my-3 flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+            @if (registerForm.get('email')?.hasError('required')) {
+              <li>{{ 'register.email.required' | translate }}</li>
+            } @else if (registerForm.get('email')?.hasError('email')) {
+              <li>{{ 'register.email.invalid' | translate }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 gap-3.5 min-[420px]:grid-cols-1">
+    <div>
+      <label
+        for="gender"
+        class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200"
+      >
+        {{ 'register.gender.label' | translate }}
+      </label>
+      <select
+        [class]="{
+          'border-red-600!':
+            registerForm.get('gender')?.invalid && registerForm.get('gender')?.touched,
+          'border-green-600!': registerForm.get('gender')?.valid,
+        }"
+        formControlName="gender"
+        id="gender"
+        class="auth-input ps-4"
+      >
+        <option selected disabled hidden>{{ 'register.gender.select' | translate }}</option>
+        <option value="male">{{ 'register.gender.male' | translate }}</option>
+        <option value="female">{{ 'register.gender.female' | translate }}</option>
+      </select>
+      @if (registerForm.get('gender')?.invalid && registerForm.get('gender')?.touched) {
+        <div
+          class="my-3 flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+          role="alert"
+        >
+          <span class="sr-only">Danger</span>
+          <div>
+            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+              @if (registerForm.get('gender')?.hasError('pattern')) {
+                <li>{{ 'register.gender.required' | translate }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div>
+      <label
+        for="birth-date"
+        class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200"
+      >
+        {{ 'register.birthDate.label' | translate }}
+      </label>
+      <input
+        [class]="{
+          'border-red-600!':
+            registerForm.get('dateOfBirth')?.invalid && registerForm.get('dateOfBirth')?.touched,
+          'border-green-600!': registerForm.get('dateOfBirth')?.valid,
+        }"
+        formControlName="dateOfBirth"
+        type="date"
+        id="birth-date"
+        autocomplete="bday"
+        class="auth-input ps-4"
+      />
+    </div>
+    @if (registerForm.get('dateOfBirth')?.invalid && registerForm.get('dateOfBirth')?.touched) {
+      <div
+        class="my-3 flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+            @if (registerForm.get('dateOfBirth')?.hasError('required')) {
+              <li>{{ 'register.birthDate.required' | translate }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div>
+    <label
+      for="password"
+      class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200"
+    >
+      {{ 'register.password.label' | translate }}
+    </label>
+    <app-password-input
+      [invalid]="!!(registerForm.get('password')?.invalid && registerForm.get('password')?.touched)"
+      [valid]="!!registerForm.get('password')?.valid"
+      formControlName="password"
+      id="password"
+      autocomplete="new-password"
+      [placeholder]="'register.password.placeholder' | translate"
+    />
+    @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+      <div
+        class="my-3 flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+            @if (registerForm.get('password')?.hasError('required')) {
+              <li>{{ 'register.password.required' | translate }}</li>
+            } @else if (registerForm.get('password')?.hasError('pattern')) {
+              <li>
+                Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div>
+    <label
+      for="confirm-password"
+      class="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200"
+    >
+      {{ 'register.confirmPassword.label' | translate }}
+    </label>
+    <app-password-input
+      [invalid]="!!(registerForm.invalid && registerForm.get('name')?.touched)"
+      [valid]="!!(registerForm.get('name')?.valid && !registerForm.hasError('misMatch'))"
+      formControlName="rePassword"
+      id="confirm-password"
+      autocomplete="new-password"
+      [placeholder]="'register.confirmPassword.placeholder' | translate"
+    />
+    @if (registerForm.invalid && registerForm.get('rePassword')?.touched) {
+      <div
+        class="my-3 flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <span class="sr-only">Danger</span>
+        <div>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+            @if (registerForm.hasError('misMatch')) {
+              <li>{{ 'register.confirmPassword.mismatch' | translate }}</li>
+            }
+            @if (registerForm.get('rePassword')?.hasError('required')) {
+              <li>{{ 'register.confirmPassword.required' | translate }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+
+  <button
+    type="submit"
+    class="group flex w-full items-center justify-center rounded-xl bg-[#00298a] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5 hover:bg-blue-900 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40 active:translate-y-0 sm:py-4 dark:bg-blue-500 dark:shadow-blue-950/40 dark:hover:bg-blue-400"
+  >
+    {{ 'register.submit' | translate }}
+    <svg
+      class="ms-2 h-4 w-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
+    </svg>
+  </button>
+</form>
+
+<p class="mt-5 text-center text-sm text-slate-500 dark:text-slate-400">
+  {{ 'register.haveAccount' | translate }}
+  <a routerLink="/login" class="font-bold text-[#00298a] hover:underline dark:text-blue-300">{{
+    'register.login' | translate
+  }}</a>
+</p>

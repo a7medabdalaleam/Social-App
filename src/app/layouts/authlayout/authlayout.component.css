@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.auth-shell {
+  background-color: #f4f7fb;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgb(0 41 138 / 0.12), transparent 32%),
+    radial-gradient(circle at 88% 8%, rgb(99 102 241 / 0.14), transparent 28%),
+    radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.28) 1px, transparent 0);
+  background-size: auto, auto, 22px 22px;
+}
+
+.auth-shell.dark {
+  background-color: #070b16;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgb(37 99 235 / 0.22), transparent 34%),
+    radial-gradient(circle at 90% 90%, rgb(79 70 229 / 0.18), transparent 32%),
+    radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.09) 1px, transparent 0);
+  background-size: auto, auto, 22px 22px;
+}

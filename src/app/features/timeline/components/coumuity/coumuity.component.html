@@ -1,0 +1,309 @@
+@for (post of postAll(); track $index) {
+  <article
+    class="mb-7 overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg dark:border-white/10 dark:bg-slate-900 dark:hover:shadow-black/40"
+  >
+    <header class="flex items-start justify-between gap-3 p-4 sm:p-5">
+      <div routerLink="/profile" class="cursor-pointer flex min-w-0 items-center gap-3">
+        <img
+          [src]="post.user.photo"
+          [alt]="post.user.name"
+          class="size-11 shrink-0 rounded-full border-2 border-white bg-slate-100 object-cover dark:border-slate-800"
+        />
+        <div class="min-w-0">
+          <span class="block truncate text-[15px] font-bold text-slate-900 dark:text-white">{{
+            post.user.name
+          }}</span>
+          <div
+            class="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400"
+          >
+            <span>@{{ post.user.username }}</span>
+            <span class="text-slate-300 dark:text-slate-600">&middot;</span>
+            <span>{{ post.createdAt | date: 'short' }}</span>
+            <span class="text-slate-300 dark:text-slate-600">&middot;</span>
+            <span
+              class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+            >
+              <i
+                class="fa-solid fa-earth-americas text-[10px] text-[#00298a] dark:text-blue-300"
+              ></i>
+              {{ post.privacy }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="relative shrink-0">
+        <button
+          [id]="'post-menu-btn-' + post._id"
+          [attr.data-dropdown-toggle]="'post-menu-' + post._id"
+          data-dropdown-placement="bottom-end"
+          data-dropdown-offset-distance="8"
+          [attr.aria-label]="'accessibility.postOptions' | translate"
+          aria-haspopup="menu"
+          type="button"
+          class="flex size-8 cursor-pointer items-center justify-center rounded-full text-slate-400 transition-all duration-200 hover:bg-[#00298a]/10 hover:text-[#00298a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00298a]/30 active:scale-90 sm:size-9 dark:text-slate-500 dark:hover:bg-blue-400/10 dark:hover:text-blue-300 dark:focus-visible:ring-blue-400/40"
+        >
+          <i class="fa-solid fa-ellipsis text-base sm:text-lg"></i>
+        </button>
+
+        <!-- Dropdown menu -->
+        <div
+          [id]="'post-menu-' + post._id"
+          class="z-30 hidden w-48 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white/95 p-1.5 backdrop-blur-md shadow-[0_16px_40px_rgba(15,23,42,0.16)] sm:w-52 dark:border-white/10 dark:bg-slate-900/95 dark:shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
+        >
+          <ul
+            class="space-y-0.5 text-sm font-medium text-slate-700 dark:text-slate-200"
+            role="menu"
+            [attr.aria-labelledby]="'post-menu-btn-' + post._id"
+          >
+            @if (post.user._id === userId()) {
+              <li role="none" hidden>
+                <button
+                  type="button"
+                  role="menuitem"
+                  class="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors hover:bg-[#00298a]/5 hover:text-[#00298a] focus:outline-none focus-visible:bg-[#00298a]/5 focus-visible:text-[#00298a] dark:hover:bg-blue-400/10 dark:hover:text-blue-300 dark:focus-visible:bg-blue-400/10 dark:focus-visible:text-blue-300"
+                >
+                  <i
+                    class="fa-regular fa-pen-to-square w-4 shrink-0 text-center text-slate-400 transition-colors group-hover:text-[#00298a] dark:text-slate-500 dark:group-hover:text-blue-300"
+                  ></i>
+                  {{ 'posts.editPost' | translate }}
+                </button>
+              </li>
+
+              <li
+                hidden
+                role="separator"
+                class="my-1 border-t border-slate-100 dark:border-white/10"
+              ></li>
+
+              <li role="none">
+                <button
+                  (click)="deletePost(post._id)"
+                  type="button"
+                  role="menuitem"
+                  class="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-start text-red-600 transition-colors hover:bg-red-50 focus:outline-none focus-visible:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10 dark:focus-visible:bg-red-500/10"
+                >
+                  <i class="fa-regular fa-trash-can w-4 shrink-0 text-center"></i>
+                  {{ 'posts.deletePost' | translate }}
+                </button>
+              </li>
+            } @else {
+              <li role="none">
+                <button
+                  type="button"
+                  role="menuitem"
+                  class="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors hover:bg-[#00298a]/5 hover:text-[#00298a] focus:outline-none focus-visible:bg-[#00298a]/5 focus-visible:text-[#00298a] dark:hover:bg-blue-400/10 dark:hover:text-blue-300 dark:focus-visible:bg-blue-400/10 dark:focus-visible:text-blue-300"
+                >
+                  <i
+                    class="fa-regular fa-bookmark w-4 shrink-0 text-center text-slate-400 transition-colors group-hover:text-[#00298a] dark:text-slate-500 dark:group-hover:text-blue-300"
+                  ></i>
+                  {{ 'posts.savePost' | translate }}
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="px-4 pb-4 sm:px-5">
+      @if (post.body) {
+        <p
+          class="mb-3.5 break-words text-sm leading-7 text-slate-700 sm:text-[15px] dark:text-slate-300"
+        >
+          {{ post.body }}
+        </p>
+      }
+      @if (post.image) {
+        <div
+          class="overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-100 dark:border-white/10 dark:bg-slate-800"
+        >
+          <img
+            [src]="post.image"
+            class="max-h-[420px] w-full object-cover"
+            [alt]="post.body"
+            loading="lazy"
+          />
+        </div>
+      }
+    </div>
+
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 px-4 pb-3 text-xs text-slate-500 sm:px-5 dark:text-slate-400"
+    >
+      <span class="font-medium">{{ post.likesCount }} {{ 'posts.likes' | translate }}</span>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span>{{ post.sharesCount }} shares</span>
+        <span>{{ post.commentsCount }} comment</span>
+        <a
+          [routerLink]="['/details', post.id]"
+          class="rounded-full bg-[#00298a]/10 px-3 py-1 font-semibold text-[#00298a] transition hover:bg-[#00298a] hover:text-white dark:bg-blue-400/10 dark:text-blue-300 dark:hover:bg-blue-500 dark:hover:text-white"
+        >
+          View details
+        </a>
+      </div>
+    </div>
+
+    <div class="mx-4 border-t border-slate-100 sm:mx-5 dark:border-white/10"></div>
+
+    <div class="grid grid-cols-3 gap-1 px-2 py-2 sm:px-3">
+      <button
+        type="button"
+        (click)="addLike(post)"
+        [attr.aria-pressed]="isPostLiked(post)"
+        [attr.aria-label]="
+          isPostLiked(post) ? ('details.removeLike' | translate) : ('details.likePost' | translate)
+        "
+        class="group flex min-w-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 active:scale-95 sm:text-sm"
+        [class]="
+          isPostLiked(post)
+            ? 'bg-sky-50 text-sky-600 shadow-sm shadow-sky-500/10 ring-1 ring-inset ring-sky-500/20 hover:bg-sky-100 focus-visible:ring-sky-400/50 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-sky-400/25 dark:hover:bg-sky-400/20'
+            : 'text-slate-600 hover:bg-[#00298a]/5 hover:text-[#00298a] focus-visible:ring-[#00298a]/30 dark:text-slate-300 dark:hover:bg-blue-400/10 dark:hover:text-blue-300 dark:focus-visible:ring-blue-400/40'
+        "
+      >
+        <i
+          class="fa-thumbs-up transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-12"
+          [class]="isPostLiked(post) ? 'fa-solid scale-125 -rotate-12' : 'fa-regular'"
+        ></i>
+        <span class="truncate">{{
+          isPostLiked(post) ? ('common.liked' | translate) : ('common.like' | translate)
+        }}</span>
+      </button>
+      <button
+        #viewComment
+        type="button"
+        class="cursor-pointer flex min-w-0 items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-[#00298a]/5 hover:text-[#00298a] sm:text-sm dark:text-slate-300 dark:hover:bg-blue-400/10 dark:hover:text-blue-300"
+      >
+        <i class="fa-regular fa-message"></i>
+        <span class="truncate">{{ 'common.comment' | translate }}</span>
+      </button>
+      <button
+        (click)="openShare(post)"
+        type="button"
+        class="cursor-pointer flex min-w-0 items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-[#00298a]/5 hover:text-[#00298a] sm:text-sm dark:text-slate-300 dark:hover:bg-blue-400/10 dark:hover:text-blue-300"
+      >
+        <i class="fa-solid fa-share"></i>
+        <span class="truncate">{{ 'common.share' | translate }}</span>
+      </button>
+    </div>
+    @defer (on interaction(viewComment)) {
+      <app-comments [postId]="post._id"></app-comments>
+    }
+  </article>
+}
+@if (sharingPost(); as post) {
+  <div
+    class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 backdrop-blur-sm sm:items-center sm:p-4 dark:bg-black/70"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-post-title"
+    (click)="closeShare()"
+  >
+    <section
+      (click)="$event.stopPropagation()"
+      class="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-slate-200/80 bg-white font-sans shadow-[0_24px_64px_-12px_rgba(15,23,42,0.35)] sm:max-w-lg sm:rounded-2xl dark:border-white/10 dark:bg-slate-900 dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.8)]"
+    >
+      <!-- Drag handle (mobile only) -->
+      <div class="flex justify-center pt-2.5 sm:hidden">
+        <span class="h-1 w-10 rounded-full bg-slate-300 dark:bg-white/20"></span>
+      </div>
+
+      <!-- Header -->
+      <header
+        class="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-white/10"
+      >
+        <h2
+          id="share-post-title"
+          class="truncate text-base font-bold tracking-tight text-slate-900 sm:text-lg dark:text-white"
+        >
+          {{ 'posts.sharePost' | translate }}
+        </h2>
+
+        <button
+          type="button"
+          (click)="closeShare()"
+          [attr.aria-label]="'details.close' | translate"
+          [attr.title]="'details.close' | translate"
+          [attr.title]="'details.close' | translate"
+          class="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-400 transition-all duration-200 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00298a]/30 active:scale-90 dark:text-slate-500 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-blue-400/40"
+        >
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </header>
+
+      <!-- Body -->
+      <div class="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
+        <textarea
+          #comment
+          rows="3"
+          [placeholder]="'details.sharePlaceholder' | translate"
+          [attr.aria-label]="'details.shareLabel' | translate"
+          class="block min-h-24 w-full resize-none rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-sm leading-6 text-slate-700 placeholder-slate-400 outline-none transition-all focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 sm:text-[15px] dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:placeholder-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
+        ></textarea>
+
+        <article
+          class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4 dark:border-white/10 dark:bg-white/[0.04]"
+        >
+          <div class="flex items-center gap-3">
+            <img
+              [src]="post.user.photo"
+              [alt]="post.user.name"
+              class="size-10 shrink-0 rounded-full border-2 border-white bg-slate-100 object-cover dark:border-slate-800 dark:bg-slate-800"
+            />
+            <div class="min-w-0">
+              <span
+                class="block truncate text-sm font-bold leading-5 text-slate-900 dark:text-white"
+              >
+                {{ post.user.name }}
+              </span>
+              <span class="block truncate text-xs text-slate-500 dark:text-slate-400">
+                &#64;{{ post.user.username }}
+              </span>
+            </div>
+          </div>
+
+          @if (post.body) {
+            <p class="mt-3 break-words text-sm leading-6 text-slate-700 dark:text-slate-300">
+              {{ post.body }}
+            </p>
+          }
+
+          @if (post.image) {
+            <div
+              class="mt-3 overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100 dark:border-white/10 dark:bg-slate-800"
+            >
+              <img
+                [src]="post.image"
+                [alt]="post.body || 'Post image'"
+                class="max-h-48 w-full object-cover sm:max-h-64"
+                loading="lazy"
+              />
+            </div>
+          }
+        </article>
+      </div>
+
+      <!-- Footer -->
+      <footer
+        class="flex items-center justify-end gap-2 border-t border-slate-100 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:gap-3 sm:px-5 dark:border-white/10"
+      >
+        <button
+          type="button"
+          (click)="closeShare()"
+          class="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/50 active:scale-95 max-[360px]:flex-1 dark:border-white/10 dark:bg-transparent dark:text-slate-200 dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          (click)="shareNow(comment.value)"
+          class="cursor-pointer rounded-xl bg-blue-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-500/25 transition-all duration-200 hover:-translate-y-px hover:bg-blue-600 hover:shadow-lg hover:shadow-blue-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 active:translate-y-0 active:scale-95 max-[360px]:flex-1 dark:hover:bg-blue-400 dark:focus-visible:ring-offset-slate-900"
+        >
+          Share now
+        </button>
+      </footer>
+    </section>
+  </div>
+}

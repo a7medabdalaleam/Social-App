@@ -1,0 +1,380 @@
+{
+  "login": {
+    "badge": "مرحباً بعودتك",
+    "title": "سجّل الدخول إلى حسابك",
+    "subtitle": "أدخل بياناتك أدناه للوصول إلى حسابك.",
+    "email": {
+      "label": "البريد الإلكتروني",
+      "placeholder": "name@example.com",
+      "invalidTitle": "بريد إلكتروني غير صالح",
+      "required": "البريد الإلكتروني مطلوب.",
+      "invalid": "يرجى إدخال بريد إلكتروني صالح."
+    },
+    "password": {
+      "label": "كلمة المرور",
+      "placeholder": "أدخل كلمة المرور",
+      "invalidTitle": "كلمة مرور غير صالحة",
+      "required": "كلمة المرور مطلوبة.",
+      "pattern": "يجب أن تحتوي على 8 أحرف على الأقل، وحرف إنجليزي كبير، وحرف إنجليزي صغير، ورقم، ورمز خاص"
+    },
+    "submit": "سجّل الدخول إلى حسابك",
+    "errorTitle": "حدث خطأ ما!",
+    "noAccount": "ليس لديك حساب؟",
+    "createAccount": "إنشاء حساب",
+    "secureNote": "وصول آمن إلى حسابك في Social App."
+  },
+  "register": {
+    "badge": "مرحباً بعودتك",
+    "title": "سجّل الدخول إلى حسابك",
+    "subtitle": "أدخل بياناتك أدناه للوصول إلى حسابك.",
+    "email": {
+      "label": "البريد الإلكتروني",
+      "placeholder": "name@example.com",
+      "invalidTitle": "بريد إلكتروني غير صالح",
+      "required": "البريد الإلكتروني مطلوب.",
+      "invalid": "يرجى إدخال بريد إلكتروني صالح."
+    },
+    "password": {
+      "label": "كلمة المرور",
+      "placeholder": "أدخل كلمة المرور",
+      "invalidTitle": "كلمة مرور غير صالحة",
+      "required": "كلمة المرور مطلوبة.",
+      "pattern": "يجب أن تحتوي على 8 أحرف على الأقل، وحرف إنجليزي كبير، وحرف إنجليزي صغير، ورقم، ورمز خاص"
+    },
+    "submit": "سجّل الدخول إلى حسابك",
+    "errorTitle": "حدث خطأ ما!",
+    "noAccount": "ليس لديك حساب؟",
+    "createAccount": "إنشاء حساب",
+    "secureNote": "وصول آمن إلى حسابك في Social App."
+  },
+  "register": {
+    "badge": "ابدأ الآن",
+    "title": "أنشئ حسابك",
+    "subtitle": "انضم إلينا اليوم! الأمر لن يستغرق سوى دقائق.",
+    "name": {
+      "label": "الاسم الكامل",
+      "placeholder": "أدخل اسمك الكامل",
+      "invalidTitle": "اسم كامل غير صالح",
+      "required": "الاسم الكامل مطلوب.",
+      "minlength": "يجب أن يتكون الاسم من 3 أحرف على الأقل."
+    },
+    "username": {
+      "label": "اسم المستخدم",
+      "optional": "(اختياري)",
+      "placeholder": "اختر اسم مستخدم"
+    },
+    "email": {
+      "label": "البريد الإلكتروني",
+      "placeholder": "name@example.com",
+      "invalidTitle": "بريد إلكتروني غير صالح",
+      "required": "البريد الإلكتروني مطلوب.",
+      "invalid": "يرجى إدخال بريد إلكتروني صالح."
+    },
+    "gender": {
+      "label": "النوع",
+      "select": "اختر",
+      "male": "ذكر",
+      "female": "أنثى",
+      "invalidTitle": "نوع غير صالح",
+      "required": "النوع مطلوب."
+    },
+    "birthDate": {
+      "label": "تاريخ الميلاد",
+      "invalidTitle": "تاريخ غير صالح",
+      "required": "تاريخ الميلاد مطلوب."
+    },
+    "password": {
+      "label": "كلمة المرور",
+      "placeholder": "أنشئ كلمة مرور",
+      "invalidTitle": "كلمة مرور غير صالحة",
+      "required": "كلمة المرور مطلوبة.",
+      "pattern": "يجب أن تحتوي على 8 أحرف على الأقل، وحرف إنجليزي كبير، وحرف إنجليزي صغير، ورقم، ورمز خاص"
+    },
+    "confirmPassword": {
+      "label": "تأكيد كلمة المرور",
+      "placeholder": "أكّد كلمة المرور",
+      "invalidTitle": "كلمة مرور غير صالحة",
+      "required": "يرجى تأكيد كلمة المرور.",
+      "mismatch": "كلمتا المرور غير متطابقتين."
+    },
+    "submit": "إنشاء الحساب",
+    "errorTitle": "حدث خطأ ما!",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "login": "تسجيل الدخول"
+  },
+  "auth": {
+    "brandAlt": "شعار Social App",
+    "homeLabel": "الصفحة الرئيسية لـ Social App",
+    "tagline": "تواصل. شارك. اكتشف.",
+    "heading": {
+      "line1": "عالمك.",
+      "line2": "أشخاصك.",
+      "line3": "مجتمعك."
+    },
+    "description": "انضم إلى مجتمع تهمّ فيه المحادثات. شارك لحظاتك، واكتشف أفكاراً جديدة، وابقَ على تواصل مع من يهمّونك.",
+    "communityBadge": "المجتمع في مكان واحد",
+    "features": {
+      "connections": {
+        "title": "كوّن علاقات",
+        "description": "تواصل مع أصدقائك وتعرّف على أشخاص جدد."
+      },
+      "moments": {
+        "title": "شارك لحظاتك",
+        "description": "عبّر عن نفسك وشارك قصصك."
+      }
+    },
+    "socialProof": {
+      "title": "مجتمع للجميع",
+      "subtitle": "علاقتك القادمة تبدأ من هنا.",
+      "memberAlt": "عضو في المجتمع"
+    },
+    "tabs": {
+      "login": "تسجيل الدخول",
+      "register": "إنشاء حساب"
+    },
+    "copyright": "© 2026 Social App. جميع الحقوق محفوظة لـ Ahmed Mostafa."
+  },
+  "login": {
+    "badge": "مرحباً بعودتك",
+    "title": "سجّل الدخول إلى حسابك",
+    "subtitle": "أدخل بياناتك أدناه للوصول إلى حسابك.",
+    "email": {
+      "label": "البريد الإلكتروني",
+      "placeholder": "name@example.com",
+      "invalidTitle": "بريد إلكتروني غير صالح",
+      "required": "البريد الإلكتروني مطلوب.",
+      "invalid": "يرجى إدخال بريد إلكتروني صالح."
+    },
+    "password": {
+      "label": "كلمة المرور",
+      "placeholder": "أدخل كلمة المرور",
+      "invalidTitle": "كلمة مرور غير صالحة",
+      "required": "كلمة المرور مطلوبة.",
+      "pattern": "يجب أن تحتوي على 8 أحرف على الأقل، وحرف إنجليزي كبير، وحرف إنجليزي صغير، ورقم، ورمز خاص"
+    },
+    "submit": "سجّل الدخول إلى حسابك",
+    "errorTitle": "حدث خطأ ما!",
+    "noAccount": "ليس لديك حساب؟",
+    "createAccount": "إنشاء حساب",
+    "secureNote": "وصول آمن إلى حسابك في Social App."
+  },
+  "register": {
+    "badge": "ابدأ الآن",
+    "title": "أنشئ حسابك",
+    "subtitle": "انضم إلينا اليوم! الأمر لن يستغرق سوى دقائق.",
+    "name": {
+      "label": "الاسم الكامل",
+      "placeholder": "أدخل اسمك الكامل",
+      "invalidTitle": "اسم كامل غير صالح",
+      "required": "الاسم الكامل مطلوب.",
+      "minlength": "يجب أن يتكون الاسم من 3 أحرف على الأقل."
+    },
+    "username": {
+      "label": "اسم المستخدم",
+      "optional": "(اختياري)",
+      "placeholder": "اختر اسم مستخدم"
+    },
+    "email": {
+      "label": "البريد الإلكتروني",
+      "placeholder": "name@example.com",
+      "invalidTitle": "بريد إلكتروني غير صالح",
+      "required": "البريد الإلكتروني مطلوب.",
+      "invalid": "يرجى إدخال بريد إلكتروني صالح."
+    },
+    "gender": {
+      "label": "النوع",
+      "select": "اختر",
+      "male": "ذكر",
+      "female": "أنثى",
+      "invalidTitle": "نوع غير صالح",
+      "required": "النوع مطلوب."
+    },
+    "birthDate": {
+      "label": "تاريخ الميلاد",
+      "invalidTitle": "تاريخ غير صالح",
+      "required": "تاريخ الميلاد مطلوب."
+    },
+    "password": {
+      "label": "كلمة المرور",
+      "placeholder": "أنشئ كلمة مرور",
+      "invalidTitle": "كلمة مرور غير صالحة",
+      "required": "كلمة المرور مطلوبة.",
+      "pattern": "يجب أن تحتوي على 8 أحرف على الأقل، وحرف إنجليزي كبير، وحرف إنجليزي صغير، ورقم، ورمز خاص"
+    },
+    "confirmPassword": {
+      "label": "تأكيد كلمة المرور",
+      "placeholder": "أكّد كلمة المرور",
+      "invalidTitle": "كلمة مرور غير صالحة",
+      "required": "يرجى تأكيد كلمة المرور.",
+      "mismatch": "كلمتا المرور غير متطابقتين."
+    },
+    "submit": "إنشاء الحساب",
+    "errorTitle": "حدث خطأ ما!",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "login": "تسجيل الدخول"
+  },
+  "common": {
+    "loading": "جاري التحميل...",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "search": "بحث",
+    "back": "رجوع",
+    "feed": "الرئيسية",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "share": "مشاركة",
+    "like": "إعجاب",
+    "liked": "أعجبني",
+    "comment": "تعليق",
+    "comments": "تعليقات",
+    "send": "إرسال",
+    "public": "عام",
+    "private": "خاص",
+    "followers": "المتابعون",
+    "following": "يتابع",
+    "posts": "المنشورات",
+    "logout": "تسجيل الخروج",
+    "language": "اللغة"
+  },
+  "navbar": {
+    "feed": "الرئيسية",
+    "profile": "الملف الشخصي",
+    "notifications": "الإشعارات",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج",
+    "name": "الاسم",
+    "openMenu": "فتح القائمة الرئيسية",
+    "openUserMenu": "فتح قائمة المستخدم"
+  },
+  "timeline": {
+    "myPosts": "منشوراتي",
+    "feed": "الرئيسية",
+    "mutualFollowers": "مشتركون",
+    "onlyMe": "أنا فقط",
+    "community": "المجتمع",
+    "saved": "محفوظات",
+    "createPlaceholder": "شارك ما يدور في ذهنك...",
+    "addImage": "إضافة صورة",
+    "post": "نشر",
+    "suggestions": "أشخاص قد تعرفهم",
+    "noPosts": "لا توجد منشورات بعد",
+    "loadMore": "تحميل المزيد",
+    "suggestedFriends": "أصدقاء مقترحون",
+    "follow": "متابعة",
+    "viewMore": "عرض المزيد"
+  },
+  "posts": {
+    "editPost": "تعديل المنشور",
+    "deletePost": "حذف المنشور",
+    "savePost": "حفظ المنشور",
+    "unsavePost": "إلغاء حفظ المنشور",
+    "sharePost": "مشاركة المنشور",
+    "copyLink": "نسخ الرابط",
+    "reportPost": "الإبلاغ عن المنشور",
+    "hidePost": "إخفاء المنشور",
+    "likes": "إعجابات",
+    "shares": "مشاركات",
+    "comments": "تعليقات",
+    "commentPlaceholder": "اكتب تعليقاً...",
+    "postImageAlt": "صورة المنشور",
+    "viewPost": "عرض المنشور",
+    "confirmDelete": "هل تريد حذف هذا المنشور؟"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "subtitle": "تحديثات فورية للإعجابات والتعليقات والمشاركات والمتابعات.",
+    "all": "الكل",
+    "unread": "غير مقروءة",
+    "markAllRead": "وضع علامة مقروءة للكل",
+    "noNotifications": "لا توجد إشعارات بعد",
+    "commentedOnPost": "علّق على منشورك",
+    "read": "مقروء",
+    "emptyDescription": "سنخبرك فور تفاعل شخص ما مع منشوراتك أو متابعة حسابك.",
+    "filterLabel": "تصفية الإشعارات"
+  },
+  "profile": {
+    "changePhoto": "تغيير الصورة",
+    "changeCover": "تغيير الغلاف",
+    "editProfile": "تعديل الملف الشخصي",
+    "changePassword": "تغيير كلمة المرور",
+    "followers": "المتابعون",
+    "following": "يتابع",
+    "posts": "المنشورات",
+    "member": "عضو في Social App",
+    "bookmarks": "المحفوظات",
+    "activeOnApp": "نشط في Social App",
+    "error404": "خطأ 404",
+    "userNotFound": "المستخدم غير موجود",
+    "userNotFoundDescription": "الملف الشخصي الذي تبحث عنه غير موجود أو تم حذفـه أو أن الرابط غير صحيح.",
+    "about": "نبذة",
+    "noPosts": "لا توجد منشورات بعد"
+  },
+  "password": {
+    "title": "تغيير كلمة المرور",
+    "subtitle": "حافظ على أمان حسابك باستخدام كلمة مرور قوية.",
+    "current": "كلمة المرور الحالية",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirm": "تأكيد كلمة المرور",
+    "submit": "تحديث كلمة المرور",
+    "required": "كلمة المرور مطلوبة.",
+    "mismatch": "كلمتا المرور غير متطابقتين.",
+    "success": "تم تغيير كلمة المرور بنجاح",
+    "enterCurrent": "أدخل كلمة المرور الحالية",
+    "enterNew": "أدخل كلمة المرور الجديدة",
+    "reenterNew": "أعد إدخال كلمة المرور الجديدة",
+    "pattern": "يجب أن تحتوي على 8 أحرف على الأقل، وحرف إنجليزي كبير، وحرف إنجليزي صغير، ورقم، ورمز خاص",
+    "cannotEqualCurrent": "يجب ألا تساوي كلمة المرور الجديدة كلمة المرور الحالية",
+    "hide": "إخفاء كلمة المرور",
+    "show": "إظهار كلمة المرور"
+  },
+  "details": {
+    "title": "تفاصيل المنشور",
+    "feed": "الرئيسية",
+    "privacy": "عام",
+    "postImageAlt": "صورة المنشور",
+    "sharePlaceholder": "اكتب شيئاً عن هذا...",
+    "shareLabel": "اكتب شيئاً عن هذا المنشور",
+    "shareNow": "مشاركة الآن",
+    "close": "إغلاق",
+    "removeLike": "إلغاء الإعجاب",
+    "likePost": "إعجاب بالمنشور",
+    "removeImage": "إزالة الصورة",
+    "photoVideo": "صورة/فيديو",
+    "selectedImage": "معاينة الصورة المحددة",
+    "sendComment": "إرسال التعليق",
+    "back": "رجوع",
+    "viewDetails": "عرض التفاصيل",
+    "privacyPublic": "عام",
+    "privacyFollowers": "المتابعون",
+    "privacyOnlyMe": "أنا فقط"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة التي تبحث عنها غير موجودة.",
+    "backHome": "العودة إلى الرئيسية"
+  },
+  "theme": {
+    "light": "فاتح",
+    "dark": "داكن",
+    "switchLight": "التبديل إلى الوضع الفاتح",
+    "switchDark": "التبديل إلى الوضع الداكن"
+  },
+  "accessibility": {
+    "danger": "خطأ",
+    "postOptions": "خيارات المنشور",
+    "postPrivacy": "خصوصية المنشور",
+    "createPost": "إنشاء منشور جديد",
+    "sidebar": "التنقل الجانبي",
+    "searchFriends": "البحث عن أصدقاء",
+    "changeProfilePhoto": "تغيير صورة الملف الشخصي",
+    "staticModal": "نافذة منبثقة ثابتة",
+    "closeModal": "إغلاق النافذة المنبثقة"
+  },
+  "errors": {
+    "generic": "حدث خطأ ما!",
+    "network": "تعذر الاتصال. يرجى المحاولة مرة أخرى.",
+    "unauthorized": "ليس لديك صلاحية للوصول.",
+    "notFound": "المورد غير موجود.",
+    "socialAppError": "خطأ في Social App"
+  }
+}

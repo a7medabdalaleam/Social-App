@@ -1,0 +1,39 @@
+<section
+  class="inline-flex h-11 items-center gap-1 rounded-2xl border border-white/70 bg-white/85 p-1 shadow-lg shadow-slate-900/10 backdrop-blur-md dark:border-white/10 dark:bg-slate-900/85 dark:shadow-black/30"
+  role="group"
+  [attr.aria-label]="'common.language' | translate"
+>
+  <button
+    type="button"
+    (click)="chooseLang('ar')"
+    [class]="
+      language.currentLanguage() === 'ar'
+        ? 'bg-[#00298a] text-white shadow-md shadow-[#00298a]/25 dark:bg-blue-500'
+        : 'text-slate-500 hover:bg-white/70 hover:text-[#00298a] dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-blue-300'
+    "
+    [attr.aria-pressed]="language.currentLanguage() === 'ar'"
+    aria-label="العربية"
+    lang="ar"
+    class="inline-flex h-9 min-w-12 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00298a]/30 active:scale-95 motion-reduce:transition-none"
+  >
+    <i class="fa-solid fa-globe text-[11px]" aria-hidden="true"></i>
+    <span>AR</span>
+  </button>
+
+  <button
+    type="button"
+    (click)="chooseLang('en')"
+    [class]="
+      language.currentLanguage() === 'en'
+        ? 'bg-[#00298a] text-white shadow-md shadow-[#00298a]/25 dark:bg-blue-500'
+        : 'text-slate-500 hover:bg-white/70 hover:text-[#00298a] dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-blue-300'
+    "
+    [attr.aria-pressed]="language.currentLanguage() === 'en'"
+    aria-label="English"
+    lang="en"
+    class="inline-flex h-9 min-w-12 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00298a]/30 active:scale-95 motion-reduce:transition-none"
+  >
+    <i class="fa-solid fa-globe text-[11px]" aria-hidden="true"></i>
+    <span>EN</span>
+  </button>
+</section>

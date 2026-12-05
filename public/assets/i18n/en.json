@@ -1,0 +1,380 @@
+{
+  "login": {
+    "badge": "Welcome Back",
+    "title": "Login to your account",
+    "subtitle": "Enter your details below to access your account.",
+    "email": {
+      "label": "Email address",
+      "placeholder": "name@example.com",
+      "invalidTitle": "Invalid Email",
+      "required": "Email is required.",
+      "invalid": "Please enter a valid email address."
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Enter your password",
+      "invalidTitle": "Invalid Password",
+      "required": "Password is required.",
+      "pattern": "Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special"
+    },
+    "submit": "Login to your account",
+    "errorTitle": "Something went wrong!",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create an account",
+    "secureNote": "Secure access to your Social App account."
+  },
+  "register": {
+    "badge": "Welcome Back",
+    "title": "Login to your account",
+    "subtitle": "Enter your details below to access your account.",
+    "email": {
+      "label": "Email address",
+      "placeholder": "name@example.com",
+      "invalidTitle": "Invalid Email",
+      "required": "Email is required.",
+      "invalid": "Please enter a valid email address."
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Enter your password",
+      "invalidTitle": "Invalid Password",
+      "required": "Password is required.",
+      "pattern": "Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special"
+    },
+    "submit": "Login to your account",
+    "errorTitle": "Something went wrong!",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create an account",
+    "secureNote": "Secure access to your Social App account."
+  },
+  "register": {
+    "badge": "Get Started",
+    "title": "Create your account",
+    "subtitle": "Join us today! It only takes a few minutes.",
+    "name": {
+      "label": "Full name",
+      "placeholder": "Enter your full name",
+      "invalidTitle": "Invalid Full Name",
+      "required": "Full Name is required.",
+      "minlength": "Name must be at least 3 characters."
+    },
+    "username": {
+      "label": "Username",
+      "optional": "(Optional)",
+      "placeholder": "Choose a username"
+    },
+    "email": {
+      "label": "Email address",
+      "placeholder": "name@example.com",
+      "invalidTitle": "Invalid Email",
+      "required": "Email is required.",
+      "invalid": "Please enter a valid email address."
+    },
+    "gender": {
+      "label": "Gender",
+      "select": "Select",
+      "male": "Male",
+      "female": "Female",
+      "invalidTitle": "Invalid Gender",
+      "required": "Gender is required."
+    },
+    "birthDate": {
+      "label": "Birth date",
+      "invalidTitle": "Invalid Date",
+      "required": "Date of birth is required."
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Create a password",
+      "invalidTitle": "Invalid Password",
+      "required": "Password is required.",
+      "pattern": "Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special"
+    },
+    "confirmPassword": {
+      "label": "Confirm password",
+      "placeholder": "Confirm your password",
+      "invalidTitle": "Invalid Password",
+      "required": "Please confirm your password.",
+      "mismatch": "Passwords do not match."
+    },
+    "submit": "Create Account",
+    "errorTitle": "Something went wrong!",
+    "haveAccount": "Already have an account?",
+    "login": "Login"
+  },
+  "auth": {
+    "brandAlt": "Social App Logo",
+    "homeLabel": "Social App Home",
+    "tagline": "Connect. Share. Discover.",
+    "heading": {
+      "line1": "Your world.",
+      "line2": "Your people.",
+      "line3": "Your community."
+    },
+    "description": "Join a community where conversations matter. Share your moments, discover new ideas, and stay connected with the people who matter.",
+    "communityBadge": "Community, in one place",
+    "features": {
+      "connections": {
+        "title": "Build Connections",
+        "description": "Connect with friends and meet new people."
+      },
+      "moments": {
+        "title": "Share Moments",
+        "description": "Express yourself and share your stories."
+      }
+    },
+    "socialProof": {
+      "title": "A community for everyone",
+      "subtitle": "Your next connection starts here.",
+      "memberAlt": "Community member"
+    },
+    "tabs": {
+      "login": "Login",
+      "register": "Register"
+    },
+    "copyright": "© 2026 Social App. All rights reserved by Ahmed Mostafa."
+  },
+  "login": {
+    "badge": "Welcome Back",
+    "title": "Login to your account",
+    "subtitle": "Enter your details below to access your account.",
+    "email": {
+      "label": "Email address",
+      "placeholder": "name@example.com",
+      "invalidTitle": "Invalid Email",
+      "required": "Email is required.",
+      "invalid": "Please enter a valid email address."
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Enter your password",
+      "invalidTitle": "Invalid Password",
+      "required": "Password is required.",
+      "pattern": "Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special"
+    },
+    "submit": "Login to your account",
+    "errorTitle": "Something went wrong!",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create an account",
+    "secureNote": "Secure access to your Social App account."
+  },
+  "register": {
+    "badge": "Get Started",
+    "title": "Create your account",
+    "subtitle": "Join us today! It only takes a few minutes.",
+    "name": {
+      "label": "Full name",
+      "placeholder": "Enter your full name",
+      "invalidTitle": "Invalid Full Name",
+      "required": "Full Name is required.",
+      "minlength": "Name must be at least 3 characters."
+    },
+    "username": {
+      "label": "Username",
+      "optional": "(Optional)",
+      "placeholder": "Choose a username"
+    },
+    "email": {
+      "label": "Email address",
+      "placeholder": "name@example.com",
+      "invalidTitle": "Invalid Email",
+      "required": "Email is required.",
+      "invalid": "Please enter a valid email address."
+    },
+    "gender": {
+      "label": "Gender",
+      "select": "Select",
+      "male": "Male",
+      "female": "Female",
+      "invalidTitle": "Invalid Gender",
+      "required": "Gender is required."
+    },
+    "birthDate": {
+      "label": "Birth date",
+      "invalidTitle": "Invalid Date",
+      "required": "Date of birth is required."
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Create a password",
+      "invalidTitle": "Invalid Password",
+      "required": "Password is required.",
+      "pattern": "Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special"
+    },
+    "confirmPassword": {
+      "label": "Confirm password",
+      "placeholder": "Confirm your password",
+      "invalidTitle": "Invalid Password",
+      "required": "Please confirm your password.",
+      "mismatch": "Passwords do not match."
+    },
+    "submit": "Create Account",
+    "errorTitle": "Something went wrong!",
+    "haveAccount": "Already have an account?",
+    "login": "Login"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search",
+    "back": "Back",
+    "feed": "Feed",
+    "edit": "Edit",
+    "delete": "Delete",
+    "share": "Share",
+    "like": "Like",
+    "liked": "Liked",
+    "comment": "Comment",
+    "comments": "Comments",
+    "send": "Send",
+    "public": "Public",
+    "private": "Private",
+    "followers": "Followers",
+    "following": "Following",
+    "posts": "Posts",
+    "logout": "Log out",
+    "language": "Language"
+  },
+  "navbar": {
+    "feed": "Feed",
+    "profile": "Profile",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "logout": "Log out",
+    "name": "Name",
+    "openMenu": "Open main menu",
+    "openUserMenu": "Open user menu"
+  },
+  "timeline": {
+    "myPosts": "My Posts",
+    "feed": "Feed",
+    "mutualFollowers": "mutual",
+    "onlyMe": "only me",
+    "community": "Community",
+    "saved": "Saved",
+    "createPlaceholder": "Share what's on your mind...",
+    "addImage": "Add image",
+    "post": "Post",
+    "suggestions": "People you may know",
+    "noPosts": "No posts yet",
+    "loadMore": "Load more",
+    "suggestedFriends": "Suggested Friends",
+    "follow": "Follow",
+    "viewMore": "View more"
+  },
+  "posts": {
+    "editPost": "Edit post",
+    "deletePost": "Delete post",
+    "savePost": "Save post",
+    "unsavePost": "Unsave post",
+    "sharePost": "Share post",
+    "copyLink": "Copy link",
+    "reportPost": "Report post",
+    "hidePost": "Hide post",
+    "likes": "likes",
+    "shares": "shares",
+    "comments": "comments",
+    "commentPlaceholder": "Write a comment...",
+    "postImageAlt": "Post image",
+    "viewPost": "View post",
+    "confirmDelete": "Delete this post?"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Realtime updates for likes, comments, shares, and follows.",
+    "all": "All",
+    "unread": "Unread",
+    "markAllRead": "Mark all as read",
+    "noNotifications": "No notifications yet",
+    "commentedOnPost": "commented on your post",
+    "read": "Read",
+    "emptyDescription": "We’ll let you know as soon as someone interacts with your posts or follows you.",
+    "filterLabel": "Filter notifications"
+  },
+  "profile": {
+    "changePhoto": "Change photo",
+    "changeCover": "Change cover",
+    "editProfile": "Edit profile",
+    "changePassword": "Change password",
+    "followers": "Followers",
+    "following": "Following",
+    "posts": "Posts",
+    "member": "App Social member",
+    "bookmarks": "Bookmarks",
+    "activeOnApp": "Active on Social App",
+    "error404": "Error 404",
+    "userNotFound": "User not found",
+    "userNotFoundDescription": "The profile you are looking for doesn't exist, was removed, or the link is incorrect.",
+    "about": "About",
+    "noPosts": "No posts yet"
+  },
+  "password": {
+    "title": "Change Password",
+    "subtitle": "Keep your account secure by using a strong password.",
+    "current": "Current password",
+    "newPassword": "New password",
+    "confirm": "Confirm password",
+    "submit": "Update password",
+    "required": "Password is required.",
+    "mismatch": "Passwords do not match.",
+    "success": "Password changed successfully",
+    "enterCurrent": "Enter current password",
+    "enterNew": "Enter new password",
+    "reenterNew": "Re-enter new password",
+    "pattern": "Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special",
+    "cannotEqualCurrent": "New password must not equal the current password",
+    "hide": "Hide password",
+    "show": "Show password"
+  },
+  "details": {
+    "title": "Post details",
+    "feed": "Feed",
+    "privacy": "Public",
+    "postImageAlt": "Post image",
+    "sharePlaceholder": "Say something about this...",
+    "shareLabel": "Say something about this post",
+    "shareNow": "Share now",
+    "close": "Close",
+    "removeLike": "Remove like",
+    "likePost": "Like post",
+    "removeImage": "Remove image",
+    "photoVideo": "Photo/video",
+    "selectedImage": "Selected image preview",
+    "sendComment": "Send comment",
+    "back": "Back",
+    "viewDetails": "View details",
+    "privacyPublic": "Public",
+    "privacyFollowers": "Followers",
+    "privacyOnlyMe": "Only me"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist.",
+    "backHome": "Back to home"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "switchLight": "Switch to light mode",
+    "switchDark": "Switch to dark mode"
+  },
+  "accessibility": {
+    "danger": "Error",
+    "postOptions": "Post options",
+    "postPrivacy": "Post privacy",
+    "createPost": "Create a new post",
+    "sidebar": "Sidebar navigation",
+    "searchFriends": "Search friends",
+    "changeProfilePhoto": "Change profile photo",
+    "staticModal": "Static modal",
+    "closeModal": "Close modal"
+  },
+  "errors": {
+    "generic": "Something went wrong!",
+    "network": "Unable to connect. Please try again.",
+    "unauthorized": "You are not authorized.",
+    "notFound": "Resource not found.",
+    "socialAppError": "Social App Error"
+  }
+}

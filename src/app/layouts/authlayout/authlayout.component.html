@@ -1,0 +1,218 @@
+<main
+  class="auth-shell relative min-h-screen overflow-x-hidden px-4 py-5 text-slate-900 sm:px-6 sm:py-8 lg:px-8 lg:py-10 dark:text-slate-100"
+  [class.dark]="isDark"
+  [style.color-scheme]="isDark ? 'dark' : 'light'"
+>
+  <app-btn-lang class="fixed left-1/2 top-4 z-30 -translate-x-1/2 sm:top-6" />
+
+  <button
+    type="button"
+    class="fixed end-4 top-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/70 bg-white/80 text-slate-700 shadow-lg shadow-slate-900/10 backdrop-blur transition hover:-translate-y-0.5 hover:text-[#00298a] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30 sm:end-6 sm:top-6 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:text-blue-300"
+    (click)="toggleTheme()"
+    [attr.aria-pressed]="isDark"
+    [attr.aria-label]="
+      isDark ? ('theme.switchLight' | translate) : ('theme.switchDark' | translate)
+    "
+  >
+    @if (isDark) {
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+        />
+      </svg>
+    } @else {
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+        />
+      </svg>
+    }
+  </button>
+
+  <div
+    class="relative mx-auto grid min-h-[calc(100vh-2.5rem)] w-full max-w-6xl items-center gap-8 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-16"
+  >
+    <section class="flex flex-col justify-center">
+      <a
+        routerLink="/login"
+        class="group mb-5 inline-flex w-fit items-center gap-3 rounded-2xl lg:mb-8"
+        [attr.aria-label]="'auth.homeLabel' | translate"
+      >
+        <div
+          class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-md shadow-blue-900/10 ring-1 ring-blue-100 transition duration-300 group-hover:-translate-y-0.5 group-hover:shadow-lg sm:h-14 sm:w-14 dark:bg-slate-900 dark:ring-white/10"
+        >
+          <img
+            src="/assets/images/SocialApp Community Logo.png"
+            alt=""
+            class="h-full w-full object-contain transition duration-300 group-hover:scale-105"
+          />
+        </div>
+        <div class="flex flex-col">
+          <span
+            class="text-2xl font-extrabold leading-none tracking-tight text-slate-950 sm:text-3xl dark:text-white"
+          >
+            Social<span class="text-[#00298a] dark:text-blue-400">App.</span>
+          </span>
+          <span
+            class="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 sm:text-[11px] dark:text-slate-500"
+          >
+            {{ 'auth.tagline' | translate }}
+          </span>
+        </div>
+      </a>
+
+      <div class="hidden max-w-xl lg:block">
+        <span
+          class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-800 sm:mb-5 sm:px-4 sm:py-2 sm:text-xs dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-blue-200"
+        >
+          <span class="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+          {{ 'auth.communityBadge' | translate }}
+        </span>
+
+        <h1
+          class="text-[2rem] font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl dark:text-white"
+        >
+          {{ 'auth.heading.line1' | translate }}
+          <span
+            class="block bg-gradient-to-r from-[#00298a] to-indigo-500 bg-clip-text text-transparent dark:from-blue-300 dark:to-indigo-300"
+          >
+            {{ 'auth.heading.line2' | translate }}
+          </span>
+          {{ 'auth.heading.line3' | translate }}
+        </h1>
+
+        <p
+          class="mt-4 max-w-lg text-sm leading-7 text-slate-600 sm:mt-6 sm:text-base sm:leading-8 lg:text-lg dark:text-slate-400"
+        >
+          {{ 'auth.description' | translate }}
+        </p>
+      </div>
+
+      <div class="mt-10 hidden gap-4 lg:grid lg:grid-cols-2">
+        <article
+          class="rounded-2xl border border-white/80 bg-white/75 p-4 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-slate-900/70"
+        >
+          <div
+            class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#00298a] dark:bg-blue-500/15 dark:text-blue-300"
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 20h5v-2a3 3 0 0 0-5.64-1.42M17 20H7m10 0v-2c0-.7-.15-1.37-.42-1.97M7 20H2v-2a3 3 0 0 1 5.64-1.42M7 20v-2c0-.7.15-1.37.42-1.97m0 0a5 5 0 0 1 9.16 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM7 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
+              />
+            </svg>
+          </div>
+          <h2 class="font-bold text-slate-900 dark:text-white">
+            {{ 'auth.features.connections.title' | translate }}
+          </h2>
+          <p class="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
+            {{ 'auth.features.connections.description' | translate }}
+          </p>
+        </article>
+
+        <article
+          class="rounded-2xl border border-white/80 bg-white/75 p-4 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-slate-900/70"
+        >
+          <div
+            class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m3 8 7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z"
+              />
+            </svg>
+          </div>
+          <h2 class="font-bold text-slate-900 dark:text-white">
+            {{ 'auth.features.moments.title' | translate }}
+          </h2>
+          <p class="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
+            {{ 'auth.features.moments.description' | translate }}
+          </p>
+        </article>
+      </div>
+
+      <div
+        class="mt-10 hidden items-center gap-4 border-t border-slate-200/80 pt-6 lg:flex dark:border-white/10"
+      >
+        <div class="flex -space-x-3">
+          <img
+            class="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
+            src="https://i.pravatar.cc/100?img=12"
+            alt=""
+          />
+          <img
+            class="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
+            src="/assets/images/photo_2026-09-04_12-35-40.jpg"
+            alt=""
+          />
+          <img
+            class="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
+            src="/assets/images/avatar-3.jpg"
+            alt=""
+          />
+          <img
+            class="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
+            src="https://i.pravatar.cc/100?img=68"
+            alt=""
+          />
+        </div>
+        <div>
+          <p class="text-sm font-bold text-slate-800 dark:text-slate-100">
+            {{ 'auth.socialProof.title' | translate }}
+          </p>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            {{ 'auth.socialProof.subtitle' | translate }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto w-full max-w-md pb-4 lg:pb-0">
+      <div
+        class="rounded-[1.75rem] border border-white/80 bg-white/90 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur-xl sm:p-8 dark:border-white/10 dark:bg-slate-900/85 dark:shadow-black/40"
+      >
+        <div class="mb-6 grid grid-cols-2 gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800">
+          <a
+            routerLink="/login"
+            routerLinkActive="bg-[#00298a] text-white shadow-md shadow-blue-900/20 dark:bg-blue-500 dark:text-white"
+            class="rounded-xl px-3 py-3 text-center text-sm font-bold text-slate-500 transition hover:text-[#00298a] dark:text-slate-400 dark:hover:text-white"
+          >
+            {{ 'auth.tabs.login' | translate }}
+          </a>
+          <a
+            routerLink="/register"
+            routerLinkActive="bg-[#00298a] text-white shadow-md shadow-blue-900/20 dark:bg-blue-500 dark:text-white"
+            class="rounded-xl px-3 py-3 text-center text-sm font-bold text-slate-500 transition hover:text-[#00298a] dark:text-slate-400 dark:hover:text-white"
+          >
+            {{ 'auth.tabs.register' | translate }}
+          </a>
+        </div>
+
+        <router-outlet />
+      </div>
+
+      <p class="mt-5 text-center text-xs text-slate-400 dark:text-slate-500">
+        {{ 'auth.copyright' | translate }}
+      </p>
+    </section>
+  </div>
+</main>
